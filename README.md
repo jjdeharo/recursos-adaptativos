@@ -93,6 +93,29 @@ recursos-adaptativos/
 
 ---
 
+## Estadísticas de uso
+
+El sitio recoge únicamente estadísticas de uso **agregadas**, con un sistema
+propio alojado en `bilateria.org`, para saber cuánto se consulta. No se
+almacenan direcciones IP ni se usan cookies de analítica.
+
+Cómo está montado:
+
+- las diez páginas llevan los metadatos `analytics-endpoint`,
+  `analytics-stats-url` y `analytics-site-id`, y cargan `js/analytics.js`;
+- todas comparten el mismo `site_id`, así que navegar entre ellas cuenta como
+  una sola visita (enfriamiento de 30 minutos por navegador); en el panel se
+  distinguen por la URL;
+- la petición es JSONP y se inyecta **después** del evento `load`, con un
+  timeout de 4 s: si el servidor falla o se cuelga, la página no se retrasa;
+- no se cuenta nada en `localhost`, `127.0.0.1` ni con `file://`.
+
+**Las cifras no se muestran nunca en la interfaz.** No hay contador, ni badge,
+ni enlace al panel: la respuesta del servidor se descarta. Lo único visible es
+el aviso de «Privacidad» del pie, en los tres idiomas.
+
+---
+
 ## Licencias
 
 - Contenido: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

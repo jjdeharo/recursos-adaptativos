@@ -7,6 +7,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Fundamentos matemáticos de los sistemas educativos adaptativos bayesianos</title>
+  <meta name="analytics-endpoint" content="https://bilateria.org/app/estadistica/recursos-adaptativos/track.php">
+  <meta name="analytics-stats-url" content="https://bilateria.org/app/estadistica/recursos-adaptativos/admin-stats.php">
+  <meta name="analytics-site-id" content="recursos-adaptativos">
 <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||(t===null&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}());</script>
 <script>
     MathJax = {
@@ -155,6 +158,12 @@
     .site-footer a { color: #a5b4fc; text-decoration: none; }
     .site-footer a:hover { text-decoration: underline; }
     .site-footer .sep { margin: 0 0.5rem; opacity: 0.4; }
+    /* Aviso de privacidad: desplegable discreto, sin cifras a la vista. */
+    .site-footer .privacidad { display: inline-block; }
+    .site-footer .privacidad summary { color: #a5b4fc; cursor: pointer; display: inline; list-style: none; }
+    .site-footer .privacidad summary::-webkit-details-marker { display: none; }
+    .site-footer .privacidad summary:hover { text-decoration: underline; }
+    .site-footer .privacidad p { max-width: 42rem; margin: 0.5rem auto 0; }
     @media (max-width: 600px) {
       section { padding: 1.25rem 1.1rem; }
     }
@@ -914,6 +923,11 @@
 <a href="documentacion.html">← Protocolo</a>
 <span class="sep">·</span>
 <a href="index.html">← Inicio</a>
+<span class="sep">·</span>
+<details class="privacidad">
+  <summary>Privacidad</summary>
+  <p>Esta aplicación recoge únicamente estadísticas de uso agregadas con un sistema propio para conocer su utilización y mejorar la herramienta. No se almacenan direcciones IP ni se usan cookies de analítica para los visitantes.</p>
+</details>
 </footer>
 <script>
 (function () {
@@ -975,5 +989,6 @@
   });
 })();
 </script>
+<script src="js/analytics.js" defer></script>
 </body>
 </html>

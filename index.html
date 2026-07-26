@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recursos educativos adaptativos bayesianos</title>
+  <meta name="analytics-endpoint" content="https://bilateria.org/app/estadistica/recursos-adaptativos/track.php">
+  <meta name="analytics-stats-url" content="https://bilateria.org/app/estadistica/recursos-adaptativos/admin-stats.php">
+  <meta name="analytics-site-id" content="recursos-adaptativos">
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||(t===null&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}());</script>
   <style>
     :root {
@@ -251,6 +254,12 @@
     .site-footer a { color: #a5b4fc; text-decoration: none; }
     .site-footer a:hover { text-decoration: underline; }
     .site-footer .sep { margin: 0 0.5rem; opacity: 0.4; }
+    /* Aviso de privacidad: desplegable discreto, sin cifras a la vista. */
+    .site-footer .privacidad { display: inline-block; }
+    .site-footer .privacidad summary { color: #a5b4fc; cursor: pointer; display: inline; list-style: none; }
+    .site-footer .privacidad summary::-webkit-details-marker { display: none; }
+    .site-footer .privacidad summary:hover { text-decoration: underline; }
+    .site-footer .privacidad p { max-width: 42rem; margin: 0.5rem auto 0; }
 
     /* LANG SWITCHER */
     .lang-switcher {
@@ -487,6 +496,11 @@
   <span data-i18n="label_content">Contenido</span>: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
   <span class="sep">·</span>
   <span data-i18n="label_code">Código</span>: <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>
+<span class="sep">·</span>
+<details class="privacidad">
+  <summary data-i18n="label_privacy">Privacidad</summary>
+  <p data-i18n="privacy_notice">Esta aplicación recoge únicamente estadísticas de uso agregadas con un sistema propio para conocer su utilización y mejorar la herramienta. No se almacenan direcciones IP ni se usan cookies de analítica para los visitantes.</p>
+</details>
 </footer>
 
 <script>
@@ -541,7 +555,9 @@
       pl_ai_title:  'Asistente de IA: Fundamentos teóricos',
       pl_ai_desc:   'Consulta el asistente de IA de NotebookLM entrenado con toda la información teórica de este método.',
       label_content:'Contenido',
-      label_code:   'Código'
+      label_code:   'Código',
+      label_privacy:'Privacidad',
+      privacy_notice:'Esta aplicación recoge únicamente estadísticas de uso agregadas con un sistema propio para conocer su utilización y mejorar la herramienta. No se almacenan direcciones IP ni se usan cookies de analítica para los visitantes.'
     },
     en: {
       page_title:   'Bayesian adaptive educational resources',
@@ -592,7 +608,9 @@
       pl_ai_title:  'AI Assistant: Theoretical foundations',
       pl_ai_desc:   'Consult the NotebookLM AI assistant trained with all the theoretical information about this method.',
       label_content:'Content',
-      label_code:   'Code'
+      label_code:   'Code',
+      label_privacy:'Privacy',
+      privacy_notice:'This site only collects aggregated usage statistics with a self-hosted system, in order to understand how it is used and improve it. No IP addresses are stored and no analytics cookies are used for visitors.'
     },
     ca: {
       page_title:   'Recursos educatius adaptatius bayesians',
@@ -643,7 +661,9 @@
       pl_ai_title:  `Assistent d'IA: Fonaments teòrics`,
       pl_ai_desc:   `Consulta l'assistent d'IA de NotebookLM entrenat amb tota la informació teòrica d'aquest mètode.`,
       label_content:'Contingut',
-      label_code:   'Codi'
+      label_code:   'Codi',
+      label_privacy:'Privacitat',
+      privacy_notice:'Aquest lloc recull únicament estadístiques d’ús agregades amb un sistema propi per conèixer-ne la utilització i millorar-lo. No s’emmagatzemen adreces IP ni s’usen galetes d’analítica per als visitants.'
     }
   };
 
@@ -710,5 +730,6 @@
 })();
 </script>
 
+<script src="js/analytics.js" defer></script>
 </body>
 </html>
