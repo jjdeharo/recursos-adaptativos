@@ -88,31 +88,20 @@ recursos-adaptativos/
 ├── especificacion_operativa_ia.md                    Especificación breve para adjuntar a IA
 ├── matematicas.html                                  Fundamentos matemáticos (versión web)
 ├── CAMBIOS_METODOLOGIA.md                            Registro de cambios metodológicos relevantes
+├── docs/adr/                                         Decisiones de arquitectura (ADR)
 └── README.md                                         Este documento
 ```
 
 ---
 
-## Estadísticas de uso
+## Privacidad
 
-El sitio recoge únicamente estadísticas de uso **agregadas**, con un sistema
-propio alojado en `bilateria.org`, para saber cuánto se consulta. No se
-almacenan direcciones IP ni se usan cookies de analítica.
-
-Cómo está montado:
-
-- las diez páginas llevan los metadatos `analytics-endpoint`,
-  `analytics-stats-url` y `analytics-site-id`, y cargan `js/analytics.js`;
-- todas comparten el mismo `site_id`, así que navegar entre ellas cuenta como
-  una sola visita (enfriamiento de 30 minutos por navegador); en el panel se
-  distinguen por la URL;
-- la petición es JSONP y se inyecta **después** del evento `load`, con un
-  timeout de 4 s: si el servidor falla o se cuelga, la página no se retrasa;
-- no se cuenta nada en `localhost`, `127.0.0.1` ni con `file://`.
-
-**Las cifras no se muestran nunca en la interfaz.** No hay contador, ni badge,
-ni enlace al panel: la respuesta del servidor se descarta. Lo único visible es
-el aviso de «Privacidad» del pie, en los tres idiomas.
+El sitio no recoge estadísticas de uso ni ningún dato de quien lo visita, y no
+usa cookies. El navegador solo guarda en `localStorage` el idioma y el tema
+elegidos. Las páginas con fórmulas (documentación y fundamentos matemáticos)
+cargan MathJax desde `cdn.jsdelivr.net`. El aviso de «Privacidad» del pie lo
+explica en los tres idiomas. El porqué está en el
+[ADR 1](docs/adr/0001-sin-estadisticas.md).
 
 ---
 
